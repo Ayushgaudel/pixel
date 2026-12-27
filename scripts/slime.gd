@@ -4,6 +4,7 @@ var target = null
 var health: int = 100
 var is_alive: bool = true
 @onready var slime_sound: AudioStreamPlayer2D = $slime_sound
+@onready var healthbar: Node2D = $healthbar
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 
@@ -25,6 +26,7 @@ func _attack(delta: float) -> void:
 func take_damage(damage: int, attacker_position: Vector2) -> void:
 	
 	health -= damage
+	healthbar.update_health(health)
 	if health <= 0:
 		_die()
 	else:
