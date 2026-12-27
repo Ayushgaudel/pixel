@@ -1,16 +1,45 @@
 extends CharacterBody2D
+const SPEED:int = 100.0
+var target = null
+var health: int = 100
+@onready var slime_sound: AudioStreamPlayer2D = $slime_sound
 
+@onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 
-const SPEED = 300.0
-
-
+const KNOCKBACK_FORCE: int = 100 
 
 func _physics_process(delta: float) -> void:
-
+	if target:
+		_attack(delta)
+	
 	move_and_slide()
 
 
+
+func _attack(delta: float) -> void:
+	var direction =  (target.position -  position).normalized()
+	position += direction * SPEED * delta
+	animated_sprite_2d.play("jump")
+
+func take_damage(damage: int, attacker_position: Vector2) -> void:
+	health -= damage
+	slime_sound.play()
+	var knockback_direction = (position - attacker_position).normalized()
+	var target_position = position + knockback_direction * KNOCKBACK_FORCE
+	var tween = create_tween()
+	tween.set_ease(tween.EASE_OUT)
+	tween.set_trans(Tween.TRANS_CUBIC)
+	tween.tween_property(self, "position", target_position, 0.5)
+
+	
 func _on_enemy_eye_body_entered(body: Node2D) -> void:
 	if body.name == "player":
-		print("player2")
+		target = body
+
 		
+
+
+func _on_enemy_eye_body_exited(body: Node2D) -> void:
+	if body.name == "player":
+		target = null
+		animated_sprite_2d.play("idle")	

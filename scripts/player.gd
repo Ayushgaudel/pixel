@@ -7,6 +7,7 @@ const SPEED = 300.0
 var hitbox_offset: Vector2
 var last_direction: Vector2 = Vector2.RIGHT
 var attacking: bool = false
+var hit_power: int = 25
 @onready var swing_attack: AudioStreamPlayer2D = $swing_attack
 
 
@@ -103,10 +104,11 @@ func update_hitbox_offset() -> void:
 			
 
 	
-		
+	
 		
 
 
 func _on_hitbox_body_entered(body: Node2D) -> void:
 	if  attacking and body.name.begins_with("slime"):
-		print("HIT")
+		body.take_damage(hit_power, position)
+		
