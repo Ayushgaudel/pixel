@@ -425,7 +425,7 @@ animations = [{
 size = Vector2(20, 38)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dqkch"]
-size = Vector2(20, 63)
+size = Vector2(48, 120)
 
 [node name="player" type="CharacterBody2D" unique_id=603673385]
 script = ExtResource("1_g2els")
@@ -447,10 +447,12 @@ volume_db = 2.43
 pitch_scale = 1.08
 
 [node name="hitbox" type="Area2D" parent="." unique_id=850904829]
-position = Vector2(34, 41)
+position = Vector2(35, 50)
 metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox" unique_id=2120904129]
+position = Vector2(14, -9)
 shape = SubResource("RectangleShape2D_dqkch")
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="body_entered" from="hitbox" to="." method="_on_hitbox_body_entered"]

@@ -14,6 +14,7 @@ func _ready() -> void:
 	hitbox_offset = hitbox.position
 
 func _physics_process(_delta: float) -> void:
+	hitbox.monitoring = false
 	if Input.is_action_just_pressed("attack") and not attacking:
 		attack()
 		
@@ -68,7 +69,9 @@ func play_animation(prefix: String, dir: Vector2) -> void:
 
 
 func attack() -> void:
+	
 	attacking = true
+	hitbox.monitoring = true
 	swing_attack.play() 
 	play_animation("attack", last_direction)
 
@@ -92,15 +95,18 @@ func update_hitbox_offset() -> void:
 			hitbox.position = Vector2(x, y)
 			
 		Vector2.UP:
-			hitbox.position = Vector2(0, -x+20
-			)
+			hitbox.position = Vector2(0, -x+20)
 			
 		Vector2.DOWN:
 			hitbox.position = Vector2(0, x + 30)
 					
 			
-			
+
+	
 		
 		
-		
-		
+
+
+func _on_hitbox_body_entered(body: Node2D) -> void:
+	if  attacking and body.name.begins_with("slime"):
+		print("HIT")
