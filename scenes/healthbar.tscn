@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dp3vkl7jkfkb3"]
+
+[ext_resource type="Script" uid="uid://c1dxal6y85nv3" path="res://scripts/healthbar.gd" id="1_ulkio"]
+[ext_resource type="Texture2D" uid="uid://c77si3g4xeypa" path="res://Ninja Adventure - Asset Pack/Ui/Receptacle/LifeBarMiniUnder.png" id="1_vjxg4"]
+[ext_resource type="Texture2D" uid="uid://v3od3a5rsq5r" path="res://Ninja Adventure - Asset Pack/Ui/Receptacle/LifeBarMiniProgress.png" id="2_ulkio"]
+
+[node name="healthbar" type="Node2D" unique_id=1147309729]
+scale = Vector2(3, 3)
+script = ExtResource("1_ulkio")
+
+[node name="healthunder" type="Sprite2D" parent="." unique_id=2062723795]
+texture = ExtResource("1_vjxg4")
+centered = false
+
+[node name="health" type="Sprite2D" parent="." unique_id=248751586]
+texture = ExtResource("2_ulkio")
+centered = false
+region_enabled = true
+region_rect = Rect2(-0.029, 0.103, 18, 4)

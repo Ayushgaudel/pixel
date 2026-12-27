@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://b4rx3sfn8b66a" path="res://assets/Cute_Fantasy_Free/Enemies/Slime_Green.png" id="1_371uh"]
 [ext_resource type="Script" uid="uid://bd57mn27xfg6t" path="res://scripts/slime.gd" id="1_p2gj0"]
 [ext_resource type="AudioStream" uid="uid://dudimupoxe2h7" path="res://audio/slime_hit.mp3" id="3_n6pvg"]
+[ext_resource type="PackedScene" uid="uid://dp3vkl7jkfkb3" path="res://scenes/healthbar.tscn" id="4_pjw23"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_p2gj0"]
 atlas = ExtResource("1_371uh")
@@ -176,7 +177,7 @@ script = ExtResource("1_p2gj0")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1656787005]
 scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_wlb43")
-animation = &"jump"
+animation = &"die"
 autoplay = "idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1714906863]
@@ -185,12 +186,16 @@ shape = SubResource("CircleShape2D_wlb43")
 [node name="enemy_eye" type="Area2D" parent="." unique_id=1802514309]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="enemy_eye" unique_id=668427753]
+position = Vector2(-1, 0)
 shape = SubResource("CircleShape2D_8o6yl")
 
 [node name="slime_sound" type="AudioStreamPlayer2D" parent="." unique_id=273286125]
 stream = ExtResource("3_n6pvg")
 volume_db = 5.346
 autoplay = true
+
+[node name="healthbar" parent="." unique_id=1147309729 instance=ExtResource("4_pjw23")]
+position = Vector2(-25, -39)
 
 [connection signal="body_entered" from="enemy_eye" to="." method="_on_enemy_eye_body_entered"]
 [connection signal="body_exited" from="enemy_eye" to="." method="_on_enemy_eye_body_exited"]

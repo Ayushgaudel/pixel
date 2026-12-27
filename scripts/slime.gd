@@ -40,8 +40,11 @@ func take_damage(damage: int, attacker_position: Vector2) -> void:
 func _die() -> void:
 	is_alive = false
 	animated_sprite_2d.play("die")
-
-
+	slime_sound.pitch_scale = 0.5
+	slime_sound.play()
+	$CollisionShape2D.set_deferred("disabled", true)
+	$enemy_eye/CollisionShape2D.set_deferred("disabled", true)
+	
 	
 func _on_enemy_eye_body_entered(body: Node2D) -> void:
 	if body.name == "player":
@@ -50,6 +53,8 @@ func _on_enemy_eye_body_entered(body: Node2D) -> void:
 		
 
 func _on_enemy_eye_body_exited(body: Node2D) -> void:
-	if body.name == "player":
+	if body.name == "player" and is_alive:
 		target = null
 		animated_sprite_2d.play("idle")	
+		
+		
