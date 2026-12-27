@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://cx1xvavgos1ik" path="res://assets/Cute_Fantasy_Free/Player/Player.png" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://ok13860xib8i" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="AudioStream" uid="uid://sbuo5ayvsnam" path="res://audio/sword_swing.mp3" id="3_qhqgy"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g2els"]
 atlas = ExtResource("1_3vyb7")
@@ -228,7 +229,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"attack_down",
-"speed": 10.0
+"speed": 15.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -245,7 +246,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"attack_right",
-"speed": 10.0
+"speed": 15.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -262,7 +263,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"attack_up",
-"speed": 10.0
+"speed": 15.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -429,8 +430,15 @@ script = ExtResource("1_g2els")
 position = Vector2(41, 42)
 scale = Vector2(3.5625, 3.625)
 sprite_frames = SubResource("SpriteFrames_u8vuu")
-animation = &"idle_down"
+animation = &"attack_down"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1022146337]
 position = Vector2(38, 38)
 shape = SubResource("CapsuleShape2D_wlb43")
+
+[node name="swing_attack" type="AudioStreamPlayer2D" parent="." unique_id=1880684648]
+stream = ExtResource("3_qhqgy")
+volume_db = 2.43
+pitch_scale = 1.08
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
