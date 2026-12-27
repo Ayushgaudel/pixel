@@ -421,24 +421,36 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wlb43"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qhqgy"]
+size = Vector2(20, 38)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dqkch"]
+size = Vector2(20, 63)
 
 [node name="player" type="CharacterBody2D" unique_id=603673385]
 script = ExtResource("1_g2els")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1508544157]
-position = Vector2(41, 42)
+position = Vector2(1, 39)
 scale = Vector2(3.5625, 3.625)
 sprite_frames = SubResource("SpriteFrames_u8vuu")
-animation = &"attack_down"
+animation = &"attack_right"
+frame = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1022146337]
-position = Vector2(38, 38)
-shape = SubResource("CapsuleShape2D_wlb43")
+position = Vector2(0, 39)
+shape = SubResource("RectangleShape2D_qhqgy")
 
 [node name="swing_attack" type="AudioStreamPlayer2D" parent="." unique_id=1880684648]
 stream = ExtResource("3_qhqgy")
 volume_db = 2.43
 pitch_scale = 1.08
+
+[node name="hitbox" type="Area2D" parent="." unique_id=850904829]
+position = Vector2(34, 41)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox" unique_id=2120904129]
+shape = SubResource("RectangleShape2D_dqkch")
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
