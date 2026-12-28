@@ -7,7 +7,7 @@
 [node name="main" type="Node2D" unique_id=172045548]
 
 [node name="levelroot" parent="." unique_id=1024711068 instance=ExtResource("1_sugp2")]
-position = Vector2(96, 283)
+position = Vector2(-10, -16)
 
 [node name="slime" parent="." unique_id=813487167 instance=ExtResource("2_0wfyh")]
 position = Vector2(969, 348)

@@ -103,8 +103,7 @@ func update_hitbox_offset() -> void:
 					
 			
 
-	
-	
+
 		
 
 
