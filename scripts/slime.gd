@@ -19,7 +19,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _attack(delta: float) -> void:
-	var direction =  (target.position -  position).normalized()
+	var direction =  (target.global_position -  global_position).normalized()
 	position += direction * SPEED * delta
 	animated_sprite_2d.play("jump")
 
