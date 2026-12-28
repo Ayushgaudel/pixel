@@ -167,7 +167,7 @@ animations = [{
 radius = 22.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8o6yl"]
-radius = 305.40793
+radius = 136.01471
 
 [node name="slime" type="CharacterBody2D" unique_id=813487167]
 collision_layer = 2
@@ -186,7 +186,7 @@ shape = SubResource("CircleShape2D_wlb43")
 [node name="enemy_eye" type="Area2D" parent="." unique_id=1802514309]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="enemy_eye" unique_id=668427753]
-position = Vector2(-1, 0)
+position = Vector2(0, 1)
 shape = SubResource("CircleShape2D_8o6yl")
 
 [node name="slime_sound" type="AudioStreamPlayer2D" parent="." unique_id=273286125]

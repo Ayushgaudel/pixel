@@ -1,16 +1,16 @@
 [gd_scene format=4 uid="uid://eb7kua8d0v6t"]
 
-[ext_resource type="Texture2D" uid="uid://c8tblxw7q4vjd" path="res://assets/Cute_Fantasy_Free/Tiles/Path_Tile.png" id="1_r81ug"]
-[ext_resource type="Texture2D" uid="uid://b275vganwg2xv" path="res://assets/Cute_Fantasy_Free/Tiles/Grass_Middle.png" id="2_wf7wf"]
-[ext_resource type="Texture2D" uid="uid://5t7dfa1aydlf" path="res://assets/Cute_Fantasy_Free/Tiles/Water_Tile.png" id="3_vvegr"]
-[ext_resource type="PackedScene" uid="uid://b142qxt7kis3q" path="res://scenes/player.tscn" id="4_a33ky"]
-[ext_resource type="PackedScene" uid="uid://dm46y5hlqpuhy" path="res://scenes/slime.tscn" id="5_n0r6k"]
-[ext_resource type="Texture2D" uid="uid://3olcyf3033r" path="res://assets/Cute_Fantasy_Free/Outdoor decoration/Oak_Tree_Small.png" id="6_k77ho"]
-[ext_resource type="Texture2D" uid="uid://d0bi2v75lva47" path="res://assets/Cute_Fantasy_Free/Outdoor decoration/Oak_Tree.png" id="7_p8mrf"]
-[ext_resource type="Texture2D" uid="uid://jjm3rgwpjnal" path="res://assets/Cute_Fantasy_Free/Outdoor decoration/Outdoor_Decor_Free.png" id="8_eh37c"]
+[ext_resource type="Texture2D" uid="uid://c8tblxw7q4vjd" path="res://assets/Cute_Fantasy_Free/Tiles/Path_Tile.png" id="1_y7cm8"]
+[ext_resource type="Texture2D" uid="uid://b275vganwg2xv" path="res://assets/Cute_Fantasy_Free/Tiles/Grass_Middle.png" id="2_mxq6a"]
+[ext_resource type="Texture2D" uid="uid://5t7dfa1aydlf" path="res://assets/Cute_Fantasy_Free/Tiles/Water_Tile.png" id="3_puwfw"]
+[ext_resource type="Texture2D" uid="uid://3olcyf3033r" path="res://assets/Cute_Fantasy_Free/Outdoor decoration/Oak_Tree_Small.png" id="4_fkohr"]
+[ext_resource type="Texture2D" uid="uid://d0bi2v75lva47" path="res://assets/Cute_Fantasy_Free/Outdoor decoration/Oak_Tree.png" id="5_j8lyv"]
+[ext_resource type="Texture2D" uid="uid://jjm3rgwpjnal" path="res://assets/Cute_Fantasy_Free/Outdoor decoration/Outdoor_Decor_Free.png" id="6_5bbgk"]
+[ext_resource type="PackedScene" uid="uid://dm46y5hlqpuhy" path="res://scenes/slime.tscn" id="7_yiwqj"]
+[ext_resource type="PackedScene" uid="uid://b142qxt7kis3q" path="res://scenes/player.tscn" id="8_c1ecn"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wf7wf"]
-texture = ExtResource("1_r81ug")
+texture = ExtResource("1_y7cm8")
 0:1/0 = 0
 0:1/0/terrain_set = 0
 0:1/0/terrain = 1
@@ -145,12 +145,12 @@ texture = ExtResource("1_r81ug")
 1:3/0/terrains_peering_bit/top_right_corner = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vvegr"]
-texture = ExtResource("2_wf7wf")
+texture = ExtResource("2_mxq6a")
 0:0/0 = 0
 0:0/0/terrain_set = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_a33ky"]
-texture = ExtResource("3_vvegr")
+texture = ExtResource("3_puwfw")
 1:1/0 = 0
 1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, -8, 8, 8, 8, 8, -8)
 
@@ -166,10 +166,10 @@ sources/1 = SubResource("TileSetAtlasSource_vvegr")
 sources/2 = SubResource("TileSetAtlasSource_a33ky")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ygsqw"]
-texture = ExtResource("6_k77ho")
+texture = ExtResource("4_fkohr")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gr3f7"]
-texture = ExtResource("7_p8mrf")
+texture = ExtResource("5_j8lyv")
 1:0/0 = 0
 1:0/0/z_index = 1
 1:1/0 = 0
@@ -206,7 +206,7 @@ texture = ExtResource("7_p8mrf")
 3:4/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dlrqh"]
-texture = ExtResource("8_eh37c")
+texture = ExtResource("6_5bbgk")
 0:8/0 = 0
 0:9/0 = 0
 0:10/0 = 0
@@ -260,14 +260,16 @@ tile_set = SubResource("TileSet_8o6yl")
 [node name="enemy" type="Node2D" parent="." unique_id=968237999]
 position = Vector2(1356, 525)
 
-[node name="slime" parent="enemy" unique_id=813487167 instance=ExtResource("5_n0r6k")]
+[node name="slime" parent="enemy" unique_id=813487167 instance=ExtResource("7_yiwqj")]
+position = Vector2(-887, 31)
 
-[node name="player" parent="." unique_id=603673385 instance=ExtResource("4_a33ky")]
+[node name="player" parent="." unique_id=603673385 instance=ExtResource("8_c1ecn")]
 position = Vector2(199, 385)
 
-[node name="exit" type="Area2D" parent="." unique_id=774194962]
+[node name="Exit" type="Area2D" parent="." unique_id=774194962]
 position = Vector2(1777, 125)
+collision_layer = 2
 metadata/_edit_group_ = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="exit" unique_id=901960667]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Exit" unique_id=901960667]
 shape = SubResource("RectangleShape2D_wlb43")

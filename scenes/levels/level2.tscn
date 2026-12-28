@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://dg1uegfgt575d"]
+
+[ext_resource type="PackedScene" uid="uid://eb7kua8d0v6t" path="res://scenes/levels/baselevel.tscn" id="1_e0cvd"]
+[ext_resource type="PackedScene" uid="uid://dm46y5hlqpuhy" path="res://scenes/slime.tscn" id="2_nos0u"]
+
+[node name="levelroot" unique_id=1024711068 instance=ExtResource("1_e0cvd")]
+
+[node name="TileMapLayer" parent="." index="0" unique_id=1995203166]
+position = Vector2(-33, -147)
+
+[node name="slime" parent="enemy" parent_id_path=PackedInt32Array(968237999) index="0" unique_id=813487167]
+position = Vector2(-328, -408)
+
+[node name="slime2" parent="enemy" parent_id_path=PackedInt32Array(968237999) index="1" unique_id=544750466 instance=ExtResource("2_nos0u")]
+position = Vector2(-159, 754)
+
+[node name="slime6" parent="enemy" parent_id_path=PackedInt32Array(968237999) index="2" unique_id=970857774 instance=ExtResource("2_nos0u")]
+position = Vector2(271, 585)
+
+[node name="slime7" parent="enemy" parent_id_path=PackedInt32Array(968237999) index="3" unique_id=1811793894 instance=ExtResource("2_nos0u")]
+position = Vector2(-477, -389)
+
+[node name="slime8" parent="enemy" parent_id_path=PackedInt32Array(968237999) index="4" unique_id=940528249 instance=ExtResource("2_nos0u")]
+position = Vector2(-678, -313)
+
+[node name="slime9" parent="enemy" parent_id_path=PackedInt32Array(968237999) index="5" unique_id=1927269627 instance=ExtResource("2_nos0u")]
+position = Vector2(14, 431)
+
+[node name="slime10" parent="enemy" parent_id_path=PackedInt32Array(968237999) index="6" unique_id=1057883882 instance=ExtResource("2_nos0u")]
+position = Vector2(-1267, -409)
+
+[node name="slime11" parent="enemy" parent_id_path=PackedInt32Array(968237999) index="7" unique_id=388252306 instance=ExtResource("2_nos0u")]
+position = Vector2(-628, 395)
+
+[node name="slime12" parent="enemy" parent_id_path=PackedInt32Array(968237999) index="8" unique_id=1698458874 instance=ExtResource("2_nos0u")]
+position = Vector2(-488, 754)
+
+[node name="slime13" parent="enemy" parent_id_path=PackedInt32Array(968237999) index="9" unique_id=1113081880 instance=ExtResource("2_nos0u")]
+position = Vector2(-1224, 173)
+
+[node name="slime14" parent="enemy" parent_id_path=PackedInt32Array(968237999) index="10" unique_id=910968364 instance=ExtResource("2_nos0u")]
+position = Vector2(-968, 516)
+
+[node name="slime15" parent="enemy" parent_id_path=PackedInt32Array(968237999) index="11" unique_id=1347293034 instance=ExtResource("2_nos0u")]
+position = Vector2(255, 793)
+
+[node name="slime16" parent="enemy" parent_id_path=PackedInt32Array(968237999) index="12" unique_id=688130238 instance=ExtResource("2_nos0u")]
+position = Vector2(-1179, 786)
+
+[node name="slime17" parent="enemy" parent_id_path=PackedInt32Array(968237999) index="13" unique_id=811654131 instance=ExtResource("2_nos0u")]
+position = Vector2(-887, -226)
+
+[node name="slime18" parent="enemy" parent_id_path=PackedInt32Array(968237999) index="14" unique_id=1974500686 instance=ExtResource("2_nos0u")]
+position = Vector2(-854, 756)
+
+[node name="slime3" parent="enemy" parent_id_path=PackedInt32Array(968237999) index="15" unique_id=366881271 instance=ExtResource("2_nos0u")]
+position = Vector2(-912, -437)
+
+[node name="slime4" parent="enemy" parent_id_path=PackedInt32Array(968237999) index="16" unique_id=1390857779 instance=ExtResource("2_nos0u")]
+position = Vector2(-1218, 472)
+
+[node name="slime5" parent="enemy" parent_id_path=PackedInt32Array(968237999) index="17" unique_id=1478166882 instance=ExtResource("2_nos0u")]
+position = Vector2(-261, 440)
+
+[node name="Exit" parent="." index="4" unique_id=774194962]
+position = Vector2(1775, 125)

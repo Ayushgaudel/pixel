@@ -435,8 +435,8 @@ script = ExtResource("1_g2els")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1213636256]
 limit_left = 0
 limit_top = 0
-limit_right = 1700
-limit_bottom = 1300
+limit_right = 1750
+limit_bottom = 1410
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1508544157]
 position = Vector2(1, 39)
