@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://ciuan5rlswnbh"]
+
+[ext_resource type="PackedScene" uid="uid://dm46y5hlqpuhy" path="res://scenes/enemys/slime.tscn" id="1_x1qpj"]
+[ext_resource type="Script" uid="uid://2gcd2fknax1u" path="res://scripts/enemy_script/slime1.gd" id="2_i8kf6"]
+
+[node name="slime1" unique_id=813487167 instance=ExtResource("1_x1qpj")]
+script = ExtResource("2_i8kf6")
+
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=1656787005]
+position = Vector2(4.000002, -3)
+scale = Vector2(3.9687502, 3.9218752)
+animation = &"jump"
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=1714906863]
+scale = Vector2(1.5, 1.5)
+
+[node name="CollisionShape2D" parent="enemy_eye" parent_id_path=PackedInt32Array(1802514309) index="0" unique_id=668427753]
+position = Vector2(7, 1)
+scale = Vector2(3, 3)

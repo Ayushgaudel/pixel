@@ -1,14 +1,26 @@
 extends CharacterBody2D
 const SPEED:int = 100.0
 var target = null
-var health: int = 100
+var health: int = 500
 var is_alive: bool = true
+var strenght: int = 10
+var target_in_range: bool = false
 @onready var slime_sound: AudioStreamPlayer2D = $slime_sound
 @onready var healthbar: Node2D = $healthbar
+@onready var attacktime: Timer = $attacktime
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 
 const KNOCKBACK_FORCE: int = 100 
+
+
+
+
+
+func _ready() -> void:
+	healthbar.max_health = health
+
+
 
 func _physics_process(delta: float) -> void:
 	if is_alive and target:
@@ -59,4 +71,22 @@ func _on_enemy_eye_body_exited(body: Node2D) -> void:
 		target = null
 		animated_sprite_2d.play("idle")	
 		
-		
+
+func _on_hitbox_body_entered(body: Node2D) -> void:
+	if body.name == "player":
+		target_in_range = true
+		body.take_damage(strenght)
+		attacktime.start()
+
+
+
+func _on_attacktime_timeout() -> void:
+	if target and target_in_range:
+		target.take_damage(strenght)
+
+
+func _on_hitbox_body_exited(body: Node2D) -> void:
+	if body.name == "player":
+		target_in_range = false
+		body.take_damage(strenght)
+		attacktime.start()

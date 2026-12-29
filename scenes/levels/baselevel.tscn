@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://d0bi2v75lva47" path="res://assets/Cute_Fantasy_Free/Outdoor decoration/Oak_Tree.png" id="5_j8lyv"]
 [ext_resource type="Texture2D" uid="uid://jjm3rgwpjnal" path="res://assets/Cute_Fantasy_Free/Outdoor decoration/Outdoor_Decor_Free.png" id="6_5bbgk"]
 [ext_resource type="Texture2D" uid="uid://cyvibv5of50r4" path="res://assets/Cute_Fantasy_Free/Outdoor decoration/Bridge_Wood.png" id="7_mxq6a"]
-[ext_resource type="PackedScene" uid="uid://dm46y5hlqpuhy" path="res://scenes/slime.tscn" id="7_yiwqj"]
+[ext_resource type="PackedScene" uid="uid://dm46y5hlqpuhy" path="res://scenes/enemys/slime.tscn" id="7_yiwqj"]
 [ext_resource type="PackedScene" uid="uid://b142qxt7kis3q" path="res://scenes/player.tscn" id="8_c1ecn"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wf7wf"]

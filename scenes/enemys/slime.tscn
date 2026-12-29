@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dm46y5hlqpuhy"]
 
 [ext_resource type="Texture2D" uid="uid://b4rx3sfn8b66a" path="res://assets/Cute_Fantasy_Free/Enemies/Slime_Green.png" id="1_371uh"]
-[ext_resource type="Script" uid="uid://bd57mn27xfg6t" path="res://scripts/slime.gd" id="1_p2gj0"]
+[ext_resource type="Script" uid="uid://bd57mn27xfg6t" path="res://scripts/enemy_script/slime.gd" id="1_pyd2g"]
 [ext_resource type="AudioStream" uid="uid://dudimupoxe2h7" path="res://audio/slime_hit.mp3" id="3_n6pvg"]
 [ext_resource type="PackedScene" uid="uid://dp3vkl7jkfkb3" path="res://scenes/healthbar.tscn" id="4_pjw23"]
 
@@ -169,10 +169,13 @@ radius = 22.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_8o6yl"]
 radius = 136.01471
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_wax55"]
+radius = 34.713108
+
 [node name="slime" type="CharacterBody2D" unique_id=813487167]
 collision_layer = 2
 collision_mask = 0
-script = ExtResource("1_p2gj0")
+script = ExtResource("1_pyd2g")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1656787005]
 scale = Vector2(3, 3)
@@ -197,5 +200,15 @@ autoplay = true
 [node name="healthbar" parent="." unique_id=1147309729 instance=ExtResource("4_pjw23")]
 position = Vector2(-25, -39)
 
+[node name="hitbox" type="Area2D" parent="." unique_id=201670799]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox" unique_id=760250538]
+shape = SubResource("CircleShape2D_wax55")
+
+[node name="attacktime" type="Timer" parent="." unique_id=1623273944]
+
 [connection signal="body_entered" from="enemy_eye" to="." method="_on_enemy_eye_body_entered"]
 [connection signal="body_exited" from="enemy_eye" to="." method="_on_enemy_eye_body_exited"]
+[connection signal="body_entered" from="hitbox" to="." method="_on_hitbox_body_entered"]
+[connection signal="body_exited" from="hitbox" to="." method="_on_hitbox_body_exited"]
+[connection signal="timeout" from="attacktime" to="." method="_on_attacktime_timeout"]
