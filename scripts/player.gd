@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
+@onready var player_damage: AudioStreamPlayer2D = $player_damage
 
 const SPEED = 300.0
 @onready var hitbox: Area2D = $hitbox
@@ -8,13 +9,18 @@ var hitbox_offset: Vector2
 var last_direction: Vector2 = Vector2.RIGHT
 var attacking: bool = false
 var hit_power: int = 22
-var max_health: int = 300
-var health: int = 300
+var max_health: int 
+var health: int 
+@onready var damage_cooldown: Timer = $damage_cooldown
+
+
 
 @onready var swing_attack: AudioStreamPlayer2D = $swing_attack
 
 
 func _ready() -> void:
+	health = Playerstats.health
+	max_health = Playerstats.max_health 
 	hitbox_offset = hitbox.position
 
 func _physics_process(_delta: float) -> void:
@@ -104,8 +110,7 @@ func update_hitbox_offset() -> void:
 		Vector2.DOWN:
 			hitbox.position = Vector2(0, x + 30)
 					
-			
-
+	
 
 		
 
@@ -118,5 +123,9 @@ func _on_hitbox_body_entered(body: Node2D) -> void:
 
 
 func take_damage(amount: int) -> void:
+	if damage_cooldown.time_left > 0:
+		return  
+	player_damage.play()
 	health -= amount
-	
+	Playerstats.health = health 
+	damage_cooldown.start()

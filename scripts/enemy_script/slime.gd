@@ -1,10 +1,11 @@
 extends CharacterBody2D
-const SPEED:int = 100.0
+const SPEED: float = 100.0
 var target = null
 var health: int = 100
 var is_alive: bool = true
 var strenght: int = 10
 var target_in_range: bool = false
+
 @onready var attacktime: Timer = $attacktime
 
 @onready var slime_sound: AudioStreamPlayer2D = $slime_sound
