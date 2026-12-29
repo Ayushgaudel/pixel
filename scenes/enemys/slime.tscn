@@ -195,7 +195,6 @@ shape = SubResource("CircleShape2D_8o6yl")
 [node name="slime_sound" type="AudioStreamPlayer2D" parent="." unique_id=273286125]
 stream = ExtResource("3_n6pvg")
 volume_db = 5.346
-autoplay = true
 
 [node name="healthbar" parent="." unique_id=1147309729 instance=ExtResource("4_pjw23")]
 position = Vector2(-25, -39)

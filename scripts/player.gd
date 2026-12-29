@@ -1,5 +1,5 @@
 extends CharacterBody2D
-
+signal died 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var player_damage: AudioStreamPlayer2D = $player_damage
 
@@ -11,6 +11,7 @@ var attacking: bool = false
 var hit_power: int = 22
 var max_health: int 
 var health: int 
+var alive: bool = true 
 @onready var damage_cooldown: Timer = $damage_cooldown
 
 
@@ -22,18 +23,24 @@ func _ready() -> void:
 	health = Playerstats.health
 	max_health = Playerstats.max_health 
 	hitbox_offset = hitbox.position
+	hitbox.monitoring = false
 
 func _physics_process(_delta: float) -> void:
-	hitbox.monitoring = false
-	if Input.is_action_just_pressed("attack") and not attacking:
-		attack()
-		
-	process_movement()
+	
 
+	if alive:
+			
+		if Input.is_action_just_pressed("attack") and not attacking:
+			attack()
+			
+		if attacking:
+			velocity = Vector2.ZERO
+			return
+		process_movement()
 
-	move_and_slide()
+		move_and_slide()
 
-
+ 
 
 func process_movement() -> void:
 	var direction := Input.get_vector("left", "right", "up", "down") 
@@ -89,6 +96,7 @@ func attack() -> void:
 func _on_animated_sprite_2d_animation_finished() -> void:
 	if attacking:
 		attacking = false
+		hitbox.monitoring = false
 
 
 
@@ -97,21 +105,14 @@ func update_hitbox_offset() -> void:
 	var x := hitbox_offset.x
 	var y := hitbox_offset.y
 	
-	match last_direction:
-		Vector2.LEFT:
-			hitbox.position = Vector2(-x, y)
-			
-		Vector2.RIGHT:
-			hitbox.position = Vector2(x, y)
-			
-		Vector2.UP:
-			hitbox.position = Vector2(0, -x+20)
-			
-		Vector2.DOWN:
-			hitbox.position = Vector2(0, x + 30)
-					
-	
-
+	if last_direction == Vector2.LEFT:
+		hitbox.position = Vector2(-x, y)
+	elif last_direction.x > 0:
+		hitbox.position = Vector2(x, y)
+	elif last_direction.y < 0:
+		hitbox.position = Vector2(0, -x + 20)
+	elif last_direction.y > 0:
+		hitbox.position = Vector2(0, x + 30)
 		
 
 
@@ -123,9 +124,23 @@ func _on_hitbox_body_entered(body: Node2D) -> void:
 
 
 func take_damage(amount: int) -> void:
+	if not alive:
+		return
 	if damage_cooldown.time_left > 0:
 		return  
 	player_damage.play()
 	health -= amount
 	Playerstats.health = health 
 	damage_cooldown.start()
+	print(health)
+	if health <= 0:
+		die()
+
+
+
+func die() -> void:
+	animated_sprite_2d.play("dying")
+	alive = false
+	await animated_sprite_2d.animation_finished  
+	died.emit()
+	

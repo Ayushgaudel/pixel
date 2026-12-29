@@ -442,8 +442,7 @@ limit_bottom = 1410
 position = Vector2(1, 39)
 scale = Vector2(3.5625, 3.625)
 sprite_frames = SubResource("SpriteFrames_u8vuu")
-animation = &"attack_right"
-frame = 1
+animation = &"dying"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1022146337]
 position = Vector2(0, 39)
