@@ -1,9 +1,8 @@
 extends Node2D
 
 
-var level: int = 0
+var level: int = 1
 var current_level_root: Node = null
-
 
 
 func _ready() -> void:
@@ -20,7 +19,7 @@ func _load_level(level_number: int) -> void:
 	add_child(current_level_root)
 	current_level_root.name = "levelroot"
 	_setup_level(current_level_root)
-	_connect_exit()
+
 
 func _setup_level(level_root: Node) -> void:
 	var exit = level_root.get_node_or_null("Exit")
@@ -29,11 +28,6 @@ func _setup_level(level_root: Node) -> void:
 		exit.body_entered.connect(_on_exit_body_entered)
 	
 
-
-func _connect_exit() -> void:
-	var exit = current_level_root.get_node_or_null("Exit")
-	if exit:
-		exit.body_entered.connect(_on_exit_body_entered)
 
 
 
