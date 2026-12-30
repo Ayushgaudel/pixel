@@ -40,7 +40,11 @@ func take_damage(damage: int, attacker_position: Vector2) -> void:
 	else:
 		slime_sound.play()
 		var knockback_direction = (position - attacker_position).normalized()
-		var target_position = position + knockback_direction * KNOCKBACK_FORCE
+		var motion = knockback_direction * KNOCKBACK_FORCE
+		var collision = move_and_collide(motion, true)
+		if collision:
+			motion = collision.get_travel()
+		var target_position = position + motion	
 		var tween = create_tween()
 		tween.set_ease(tween.EASE_OUT)
 		tween.set_trans(Tween.TRANS_CUBIC)
@@ -48,6 +52,7 @@ func take_damage(damage: int, attacker_position: Vector2) -> void:
 
 
 func _die() -> void:
+	remove_from_group("slime")
 	var coin = coin.instantiate()
 	coin.position =  position
 	get_parent().call_deferred("add_child", coin)

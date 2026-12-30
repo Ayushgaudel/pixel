@@ -45,23 +45,33 @@ func take_damage(damage: int, attacker_position: Vector2) -> void:
 	else:
 		slime_sound.play()
 		var knockback_direction = (position - attacker_position).normalized()
-		var target_position = position + knockback_direction * KNOCKBACK_FORCE
+		var motion = knockback_direction * KNOCKBACK_FORCE
+		var collision = move_and_collide(motion, true)
+		if collision:
+			motion = collision.get_travel()
+		var target_position = position + motion		
 		var tween = create_tween()
 		tween.set_ease(tween.EASE_OUT)
 		tween.set_trans(Tween.TRANS_CUBIC)
 		tween.tween_property(self, "position", target_position, 0.5)
 
 
-func _die() -> void:
-	is_alive = false
-	animated_sprite_2d.play("die")
-	slime_sound.pitch_scale = 0.5
-	slime_sound.play()
-	$CollisionShape2D.set_deferred("disabled", true)
-	$enemy_eye/CollisionShape2D.set_deferred("disabled", true)
-	var coin = coin.instantiate()
-	coin.position =  position 
-	get_parent().call_deferred("add_child", coin)
+	
+	## three coins drop from boss slime
+	var coin1 = coin.instantiate()
+	coin1.position = position 
+	get_parent().call_deferred("add_child", coin1)
+
+	var coin2 = coin.instantiate()
+	coin2.position = position 
+	get_parent().call_deferred("add_child", coin2)
+
+	var coin3 = coin.instantiate()
+	coin3.position = position 
+	get_parent().call_deferred("add_child", coin3)
+	
+	
+	
 	
 	
 func _on_enemy_eye_body_entered(body: Node2D) -> void:
@@ -92,3 +102,13 @@ func _on_attacktime_timeout() -> void:
 func _on_hitbox_body_exited(body: Node2D) -> void:
 	if body.name == "player":
 		target_in_range = false
+
+func _die() -> void:
+	remove_from_group("slime")
+	is_alive = false
+	animated_sprite_2d.play("die")
+	slime_sound.pitch_scale = 0.5
+	slime_sound.play()
+	$CollisionShape2D.set_deferred("disabled", true)
+	$enemy_eye/CollisionShape2D.set_deferred("disabled", true)
+	

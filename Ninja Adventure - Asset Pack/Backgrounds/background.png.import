@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://7nkqrbjb3vv1"
-path="res://.godot/imported/Screenshot 2026-12-30 at 10.58.32 PM.png-abe54943d0ce15912a61c733768c9fa5.ctex"
+path="res://.godot/imported/background.png-8f92f90e8c9d215c5558d8ae1f42b905.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://font_regan/Screenshot 2026-12-30 at 10.58.32 PM.png"
-dest_files=["res://.godot/imported/Screenshot 2026-12-30 at 10.58.32 PM.png-abe54943d0ce15912a61c733768c9fa5.ctex"]
+source_file="res://Ninja Adventure - Asset Pack/Backgrounds/background.png"
+dest_files=["res://.godot/imported/background.png-8f92f90e8c9d215c5558d8ae1f42b905.ctex"]
 
 [params]
 

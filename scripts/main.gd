@@ -43,6 +43,7 @@ func _on_player_died() -> void:
 	await hud.fade(0.0)
 
 func _on_exit_body_entered(body: Node2D) -> void:
+
 	if body.name == "player" and get_tree().get_nodes_in_group("slime").is_empty():
 		level += 1
 		call_deferred("_load_level", level)

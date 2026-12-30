@@ -5,13 +5,13 @@
 [ext_resource type="FontFile" uid="uid://dkvvjmt1rg6xd" path="res://font_regan/Regan-8O3r2.otf" id="3_7n2jb"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wlb43"]
-bg_color = Color(0, 0.31248057, 0.35961625, 1)
+bg_color = Color(0.6649448, 0.38011914, 0.06953058, 1)
 border_color = Color(0, 0.93333334, 0.7607843, 1)
 corner_radius_top_left = 90
 corner_radius_top_right = 15
 corner_radius_bottom_right = 90
 corner_radius_bottom_left = 15
-shadow_color = Color(0.091953926, 0.3891878, 0.24162939, 1)
+shadow_color = Color(0.42318767, 0.30636182, 1.4439226e-07, 1)
 shadow_size = 10
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ekxnf"]
@@ -37,6 +37,11 @@ shadow_size = 10
 [sub_resource type="LabelSettings" id="LabelSettings_wlb43"]
 font = ExtResource("3_7n2jb")
 font_size = 40
+font_color = Color(0.60753846, 0.35326442, 0.16201341, 1)
+outline_size = 5
+outline_color = Color(1.5780537, 0.97867316, 0, 1)
+shadow_size = 5
+shadow_color = Color(0.3523628, 0.19713673, 4.813075e-08, 1)
 
 [node name="main_menu" type="Control" unique_id=298206492]
 layout_mode = 3

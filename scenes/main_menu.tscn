@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://yn5bowcs6wd3" path="res://scripts/main_menu.gd" id="1_bqqt6"]
 [ext_resource type="FontFile" uid="uid://dkvvjmt1rg6xd" path="res://font_regan/Regan-8O3r2.otf" id="2_bqqt6"]
-[ext_resource type="Texture2D" uid="uid://7nkqrbjb3vv1" path="res://font_regan/Screenshot 2026-12-30 at 10.58.32 PM.png" id="2_wu84c"]
+[ext_resource type="Texture2D" uid="uid://7nkqrbjb3vv1" path="res://Ninja Adventure - Asset Pack/Backgrounds/background.png" id="2_wu84c"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wlb43"]
 bg_color = Color(0.6649448, 0.38011914, 0.06953058, 1)

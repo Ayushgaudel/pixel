@@ -172,9 +172,9 @@ radius = 136.01471
 [sub_resource type="CircleShape2D" id="CircleShape2D_wax55"]
 radius = 34.713108
 
-[node name="slime" type="CharacterBody2D" unique_id=813487167]
+[node name="slime" type="CharacterBody2D" unique_id=813487167 groups=["slime"]]
 collision_layer = 2
-collision_mask = 0
+collision_mask = 2
 script = ExtResource("1_pyd2g")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1656787005]
