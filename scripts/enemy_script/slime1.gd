@@ -13,6 +13,7 @@ var target_in_range: bool = false
 
 const KNOCKBACK_FORCE: int = 100 
  
+const coin = preload("res://scenes/coin.tscn")
 
 
 
@@ -58,6 +59,9 @@ func _die() -> void:
 	slime_sound.play()
 	$CollisionShape2D.set_deferred("disabled", true)
 	$enemy_eye/CollisionShape2D.set_deferred("disabled", true)
+	var coin = coin.instantiate()
+	coin.position =  position 
+	get_parent().call_deferred("add_child", coin)
 	
 	
 func _on_enemy_eye_body_entered(body: Node2D) -> void:

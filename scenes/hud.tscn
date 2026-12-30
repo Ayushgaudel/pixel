@@ -1,6 +1,16 @@
 [gd_scene format=3 uid="uid://dngvhcauq6vyh"]
 
 [ext_resource type="Script" uid="uid://dxnyto5lfpoc6" path="res://scripts/hud.gd" id="1_ahhtf"]
+[ext_resource type="FontFile" uid="uid://cclv14hghg6dc" path="res://font_regan/Regan-YqoVa.ttf" id="2_oo0fn"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_qlg0r"]
+font = ExtResource("2_oo0fn")
+font_size = 40
+font_color = Color(2.4065375e-07, 0.4713896, 0.32912406, 1)
+outline_size = 5
+outline_color = Color(0.69546765, 0.77016634, 0, 1)
+shadow_size = 6
+shadow_color = Color(0.0007106354, 11.5421, 12.520989, 1)
 
 [node name="hud" type="CanvasLayer" unique_id=924563440]
 script = ExtResource("1_ahhtf")
@@ -14,7 +24,18 @@ offset_bottom = 23061.0
 color = Color(0, 0, 0, 1)
 
 [node name="level_label" type="Label" parent="." unique_id=1197210142]
-offset_left = 8.0
-offset_right = 101.0
-offset_bottom = 23.0
+offset_left = 23.0
+offset_top = 16.0
+offset_right = 177.0
+offset_bottom = 56.0
 text = "LEVEL"
+label_settings = SubResource("LabelSettings_qlg0r")
+
+[node name="coin_label" type="Label" parent="." unique_id=226956996]
+offset_left = 24.0
+offset_top = 63.0
+offset_right = 178.0
+offset_bottom = 146.0
+text = "coin
+"
+label_settings = SubResource("LabelSettings_qlg0r")

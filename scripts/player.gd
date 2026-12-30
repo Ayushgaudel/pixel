@@ -3,6 +3,7 @@ signal died
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var player_damage: AudioStreamPlayer2D = $player_damage
 @onready var healthbar: Node2D = $healthbar
+@onready var coin_label: Label = get_node("/root/main/hud/coin_label")
 
 const SPEED = 300.0
 @onready var hitbox: Area2D = $hitbox
@@ -13,6 +14,8 @@ var hit_power: int = 22
 var max_health: int 
 var health: int 
 var alive: bool = true 
+var coin_counter = 0
+
 @onready var damage_cooldown: Timer = $damage_cooldown
 
 var regain_time: float = 0.0
@@ -27,7 +30,7 @@ func _ready() -> void:
 	hitbox.monitoring = false
 	healthbar.max_health = max_health
 	healthbar.update_health(health)
-	
+	set_count(Playerstats.coins)
 	
 	
 	
@@ -161,3 +164,18 @@ func regenerate(delta: float) -> void:
 		Playerstats.health = health
 		healthbar.update_health(health)    # this redraws the bar
 		regain_time = 3.0
+		
+		
+
+func set_count(new_coin_count: int) -> void:
+	coin_counter= new_coin_count
+	coin_label.text = "COIN: " + str(coin_counter)
+	Playerstats.coins = coin_counter
+
+
+
+
+func _on_coin_area_area_entered(area: Area2D) -> void:
+	if area.is_in_group("coin"):
+		set_count(coin_counter + 1)
+		area.queue_free() 

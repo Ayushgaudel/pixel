@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://ccspqhwk7qgdi"]
+
+[ext_resource type="Script" uid="uid://ogekdfy1paxj" path="res://scripts/coin.gd" id="1_i64fm"]
+[ext_resource type="Texture2D" uid="uid://p41x5bblbtj2" path="res://Ninja Adventure - Asset Pack/Items/Treasure/Coin2.png" id="2_11l1o"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8o6yl"]
+radius = 7.071068
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d14el"]
+atlas = ExtResource("2_11l1o")
+region = Rect2(0, 0, 10, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ikuy"]
+atlas = ExtResource("2_11l1o")
+region = Rect2(10, 0, 10, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wnlwo"]
+atlas = ExtResource("2_11l1o")
+region = Rect2(20, 0, 10, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jig8b"]
+atlas = ExtResource("2_11l1o")
+region = Rect2(30, 0, 10, 10)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wlb43"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d14el")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ikuy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wnlwo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jig8b")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="coin" type="Area2D" unique_id=90781981 groups=["coin"]]
+scale = Vector2(4, 4)
+script = ExtResource("1_i64fm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1476284129]
+shape = SubResource("CircleShape2D_8o6yl")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=630860099]
+sprite_frames = SubResource("SpriteFrames_wlb43")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.37226033
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

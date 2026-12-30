@@ -20,7 +20,7 @@ func _load_level(level_number: int) -> void:
 	add_child(current_level_root)
 	current_level_root.name = "levelroot"
 	_setup_level(current_level_root)
-
+	$hud/level_label.text = "Level " + str(level_number)
 
 func _setup_level(level_root: Node) -> void:
 	var exit = level_root.get_node_or_null("Exit")

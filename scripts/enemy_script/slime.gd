@@ -5,6 +5,9 @@ var health: int = 100
 var is_alive: bool = true
 var strenght: int = 10
 var target_in_range: bool = false
+const coin = preload("res://scenes/coin.tscn")
+
+
 
 @onready var attacktime: Timer = $attacktime
 
@@ -45,6 +48,10 @@ func take_damage(damage: int, attacker_position: Vector2) -> void:
 
 
 func _die() -> void:
+	var coin = coin.instantiate()
+	coin.position =  position
+	get_parent().call_deferred("add_child", coin)
+	
 	is_alive = false
 	animated_sprite_2d.play("die")
 	slime_sound.pitch_scale = 0.5
