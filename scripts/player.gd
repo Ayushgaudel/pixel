@@ -2,6 +2,7 @@ extends CharacterBody2D
 signal died 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var player_damage: AudioStreamPlayer2D = $player_damage
+@onready var healthbar: Node2D = $healthbar
 
 const SPEED = 300.0
 @onready var hitbox: Area2D = $hitbox
@@ -24,7 +25,13 @@ func _ready() -> void:
 	max_health = Playerstats.max_health 
 	hitbox_offset = hitbox.position
 	hitbox.monitoring = false
-
+	healthbar.max_health = max_health
+	healthbar.update_health(health)
+	
+	
+	
+	
+	
 func _physics_process(delta: float) -> void:
 	
 
@@ -124,6 +131,7 @@ func _on_hitbox_body_entered(body: Node2D) -> void:
 
 
 func take_damage(amount: int) -> void:
+	regain_time = 0.0
 	if not alive:
 		return
 	if damage_cooldown.time_left > 0:
@@ -131,6 +139,7 @@ func take_damage(amount: int) -> void:
 	regain_time = 0
 	player_damage.play()
 	health -= amount
+	healthbar.update_health(health)
 	Playerstats.health = health 
 	damage_cooldown.start()
 	print(health)
@@ -148,9 +157,8 @@ func die() -> void:
 
 func regenerate(delta: float) -> void:
 	regain_time += delta
-	if regain_time >= 3 and health < max_health:
-		health += 10
+	if regain_time >= 4.0 and health < max_health:
+		health = min(health + 10, max_health)
 		Playerstats.health = health
-		regain_time = 2
-		
-	
+		healthbar.update_health(health)    # this redraws the bar
+		regain_time = 3.0

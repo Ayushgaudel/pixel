@@ -2,7 +2,9 @@
 
 [ext_resource type="Texture2D" uid="uid://cx1xvavgos1ik" path="res://assets/Cute_Fantasy_Free/Player/Player.png" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://ok13860xib8i" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="Texture2D" uid="uid://t6tl0idr2aja" path="res://assets/pixel-hearts-meters-lite/hearts_small/4x/heart_small_red_100.png" id="2_dqkch"]
 [ext_resource type="AudioStream" uid="uid://sbuo5ayvsnam" path="res://audio/sword_swing.mp3" id="3_qhqgy"]
+[ext_resource type="PackedScene" uid="uid://dp3vkl7jkfkb3" path="res://scenes/healthbar.tscn" id="4_dqkch"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g2els"]
 atlas = ExtResource("1_3vyb7")
@@ -438,6 +440,24 @@ limit_top = -7
 limit_right = 1750
 limit_bottom = 1410
 
+[node name="healthbar" parent="." unique_id=1147309729 instance=ExtResource("4_dqkch")]
+position = Vector2(-53.749996, -17.500004)
+scale = Vector2(4.9999995, 4.9999995)
+metadata/_edit_group_ = true
+
+[node name="healthunder" parent="healthbar" index="0" unique_id=2062723795]
+position = Vector2(0.50000006, -1.0000001)
+scale = Vector2(1.2638891, 0.875)
+
+[node name="health" parent="healthbar" index="1" unique_id=248751586]
+position = Vector2(0.24999994, -1.000001)
+scale = Vector2(1.3055557, 0.8750001)
+
+[node name="HeartSmallRed100" type="Sprite2D" parent="healthbar" unique_id=1222222371]
+position = Vector2(1, 0.7500007)
+scale = Vector2(0.14351845, 0.1276041)
+texture = ExtResource("2_dqkch")
+
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1508544157]
 position = Vector2(1, 39)
 scale = Vector2(3.5625, 3.625)
@@ -473,3 +493,5 @@ one_shot = true
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="body_entered" from="hitbox" to="." method="_on_hitbox_body_entered"]
+
+[editable path="healthbar"]

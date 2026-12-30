@@ -12,7 +12,7 @@ var target_in_range: bool = false
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 
 const KNOCKBACK_FORCE: int = 100 
-
+ 
 
 
 
@@ -88,5 +88,3 @@ func _on_attacktime_timeout() -> void:
 func _on_hitbox_body_exited(body: Node2D) -> void:
 	if body.name == "player":
 		target_in_range = false
-		body.take_damage(strenght)
-		attacktime.start()
