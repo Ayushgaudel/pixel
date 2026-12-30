@@ -107,7 +107,6 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 
 
 
-
 func update_hitbox_offset() -> void:
 	var x := hitbox_offset.x
 	var y := hitbox_offset.y

@@ -424,23 +424,8 @@ tile_set = SubResource("TileSet_8o6yl")
 [node name="enemy" type="Node2D" parent="." unique_id=968237999]
 position = Vector2(1356, 525)
 
-[node name="slime" parent="enemy" unique_id=813487167 instance=ExtResource("7_yiwqj")]
-position = Vector2(-744, -30)
-
-[node name="slime2" parent="enemy" unique_id=208822393 instance=ExtResource("7_yiwqj")]
-position = Vector2(-444, 581)
-
-[node name="slime4" parent="enemy" unique_id=1666826994 instance=ExtResource("7_yiwqj")]
-position = Vector2(81, 33)
-
-[node name="slime5" parent="enemy" unique_id=539840141 instance=ExtResource("7_yiwqj")]
-position = Vector2(-968, 522)
-
-[node name="slime6" parent="enemy" unique_id=1143884335 instance=ExtResource("7_yiwqj")]
-position = Vector2(40, -156)
-
 [node name="slime3" parent="enemy" unique_id=1483190410 instance=ExtResource("7_yiwqj")]
-position = Vector2(-171, -440)
+position = Vector2(-572, -54)
 
 [node name="player" parent="." unique_id=603673385 instance=ExtResource("8_c1ecn")]
 position = Vector2(199, 385)

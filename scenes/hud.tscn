@@ -12,3 +12,9 @@ offset_top = -2394.0
 offset_right = 58405.0
 offset_bottom = 23061.0
 color = Color(0, 0, 0, 1)
+
+[node name="level_label" type="Label" parent="." unique_id=1197210142]
+offset_left = 8.0
+offset_right = 101.0
+offset_bottom = 23.0
+text = "LEVEL"
