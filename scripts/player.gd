@@ -14,7 +14,7 @@ var health: int
 var alive: bool = true 
 @onready var damage_cooldown: Timer = $damage_cooldown
 
-
+var regain_time: float = 0.0
 
 @onready var swing_attack: AudioStreamPlayer2D = $swing_attack
 
@@ -25,11 +25,11 @@ func _ready() -> void:
 	hitbox_offset = hitbox.position
 	hitbox.monitoring = false
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	
 
 	if alive:
-			
+		regenerate(delta)
 		if Input.is_action_just_pressed("attack") and not attacking:
 			attack()
 			
@@ -128,6 +128,7 @@ func take_damage(amount: int) -> void:
 		return
 	if damage_cooldown.time_left > 0:
 		return  
+	regain_time = 0
 	player_damage.play()
 	health -= amount
 	Playerstats.health = health 
@@ -143,4 +144,13 @@ func die() -> void:
 	alive = false
 	await animated_sprite_2d.animation_finished  
 	died.emit()
+	
+
+func regenerate(delta: float) -> void:
+	regain_time += delta
+	if regain_time >= 3 and health < max_health:
+		health += 10
+		Playerstats.health = health
+		regain_time = 2
+		
 	
