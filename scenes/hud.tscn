@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dxnyto5lfpoc6" path="res://scripts/hud.gd" id="1_ahhtf"]
 [ext_resource type="FontFile" uid="uid://cclv14hghg6dc" path="res://font_regan/Regan-YqoVa.ttf" id="2_oo0fn"]
+[ext_resource type="FontFile" uid="uid://dkvvjmt1rg6xd" path="res://font_regan/Regan-8O3r2.otf" id="3_5ysmq"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_qlg0r"]
 font = ExtResource("2_oo0fn")
@@ -11,6 +12,27 @@ outline_size = 5
 outline_color = Color(0.69546765, 0.77016634, 0, 1)
 shadow_size = 6
 shadow_color = Color(0.0007106354, 11.5421, 12.520989, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6fi6k"]
+bg_color = Color(0.057232536, 0.7273157, 0, 1)
+corner_radius_top_left = 120
+corner_radius_bottom_right = 120
+shadow_color = Color(0, 0.53333336, 0, 0.6)
+shadow_size = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5ysmq"]
+bg_color = Color(7.70092e-07, 0.68664193, 0.67290086, 1)
+corner_radius_top_left = 120
+corner_radius_bottom_right = 120
+shadow_color = Color(0, 0.53333336, 0, 0.6)
+shadow_size = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uo2fv"]
+bg_color = Color(0.8674635, 0.491049, 7.70092e-07, 1)
+corner_radius_top_left = 120
+corner_radius_bottom_right = 120
+shadow_color = Color(0, 0.53333336, 0, 0.6)
+shadow_size = 6
 
 [node name="hud" type="CanvasLayer" unique_id=924563440]
 script = ExtResource("1_ahhtf")
@@ -39,3 +61,16 @@ offset_bottom = 146.0
 text = "coin
 "
 label_settings = SubResource("LabelSettings_qlg0r")
+
+[node name="menu_button" type="Button" parent="." unique_id=1666096016]
+offset_left = 1109.0
+offset_top = 8.0
+offset_right = 1193.0
+offset_bottom = 59.0
+theme_override_fonts/font = ExtResource("3_5ysmq")
+theme_override_styles/normal = SubResource("StyleBoxFlat_6fi6k")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5ysmq")
+theme_override_styles/hover = SubResource("StyleBoxFlat_uo2fv")
+text = "MENU"
+
+[connection signal="pressed" from="menu_button" to="." method="_on_menu_button_pressed"]

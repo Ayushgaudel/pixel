@@ -1,0 +1,156 @@
+[gd_scene format=3 uid="uid://cj4d8f4demc1t"]
+
+[ext_resource type="Script" uid="uid://cq1oqxekkvv2o" path="res://scripts/main_menu_resume.gd" id="1_m1w6f"]
+[ext_resource type="Texture2D" uid="uid://bsxttkibql30m" path="res://Ninja Adventure - Asset Pack/Ui/Receptacle/Receptacle Sphere/BackgroundRed.png" id="2_efyuf"]
+[ext_resource type="FontFile" uid="uid://dkvvjmt1rg6xd" path="res://font_regan/Regan-8O3r2.otf" id="3_7n2jb"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wlb43"]
+bg_color = Color(0, 0.31248057, 0.35961625, 1)
+border_color = Color(0, 0.93333334, 0.7607843, 1)
+corner_radius_top_left = 90
+corner_radius_top_right = 15
+corner_radius_bottom_right = 90
+corner_radius_bottom_left = 15
+shadow_color = Color(0.091953926, 0.3891878, 0.24162939, 1)
+shadow_size = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ekxnf"]
+bg_color = Color(1.1551381e-06, 0.4578386, 0.7288214, 1)
+border_color = Color(0, 0.93333334, 0.7607843, 1)
+corner_radius_top_left = 90
+corner_radius_top_right = 15
+corner_radius_bottom_right = 90
+corner_radius_bottom_left = 15
+shadow_color = Color(0.091953926, 0.3891878, 0.24162939, 1)
+shadow_size = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bqqt6"]
+bg_color = Color(0.34310716, 0.5873696, 0, 1)
+border_color = Color(0, 0.93333334, 0.7607843, 1)
+corner_radius_top_left = 90
+corner_radius_top_right = 15
+corner_radius_bottom_right = 90
+corner_radius_bottom_left = 15
+shadow_color = Color(0.091953926, 0.3891878, 0.24162939, 1)
+shadow_size = 10
+
+[sub_resource type="LabelSettings" id="LabelSettings_wlb43"]
+font = ExtResource("3_7n2jb")
+font_size = 40
+
+[node name="main_menu" type="Control" unique_id=298206492]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+script = ExtResource("1_m1w6f")
+
+[node name="BackgroundRed" type="Sprite2D" parent="." unique_id=922236458]
+modulate = Color(0.42068434, 0.42068434, 0.42068434, 1)
+position = Vector2(579.5, 334.49997)
+scale = Vector2(42.59375, 24.468748)
+texture = ExtResource("2_efyuf")
+
+[node name="resume" type="Button" parent="." unique_id=1481202239]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.5
+offset_top = -66.5
+offset_right = 145.0
+offset_bottom = 4.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_7n2jb")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_wlb43")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ekxnf")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bqqt6")
+text = "resume
+"
+
+[node name="quit" type="Button" parent="." unique_id=641105737]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -177.5
+offset_top = 167.5
+offset_right = 148.0
+offset_bottom = 238.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_7n2jb")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_wlb43")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ekxnf")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bqqt6")
+text = "quit
+"
+
+[node name="shop" type="Button" parent="." unique_id=222791595]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 127.5
+offset_top = 18.5
+offset_right = 453.0
+offset_bottom = 89.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_7n2jb")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_wlb43")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ekxnf")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bqqt6")
+text = "shop
+"
+
+[node name="guide" type="Button" parent="." unique_id=1008031161]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -482.5
+offset_top = 38.5
+offset_right = -157.0
+offset_bottom = 109.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_7n2jb")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_wlb43")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ekxnf")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bqqt6")
+text = "guide
+
+"
+
+[node name="Label" type="Label" parent="." unique_id=468456768]
+layout_mode = 0
+offset_left = 261.0
+offset_top = 124.0
+offset_right = 907.0
+offset_bottom = 223.0
+text = "return TO THE ARENA!!"
+label_settings = SubResource("LabelSettings_wlb43")
+
+[connection signal="pressed" from="resume" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="shop" to="." method="_on_shop_pressed"]
+[connection signal="pressed" from="guide" to="." method="_on_guide_pressed"]
