@@ -1,9 +1,32 @@
 [gd_scene format=3 uid="uid://bryjqq07hvpan"]
 
 [ext_resource type="Texture2D" uid="uid://7nkqrbjb3vv1" path="res://Ninja Adventure - Asset Pack/Backgrounds/background.png" id="1_or254"]
+[ext_resource type="Script" uid="uid://bqlasley7w5dr" path="res://scripts/guide.gd" id="1_wxloj"]
 [ext_resource type="FontFile" uid="uid://cclv14hghg6dc" path="res://font_regan/Regan-YqoVa.ttf" id="2_0el4p"]
+[ext_resource type="FontFile" uid="uid://dkvvjmt1rg6xd" path="res://font_regan/Regan-8O3r2.otf" id="3_rb1b7"]
 
 [sub_resource type="Theme" id="Theme_2qul3"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0el4p"]
+bg_color = Color(0.64512247, 0.41688386, 0, 0.8627451)
+corner_radius_top_left = 150
+corner_radius_bottom_right = 150
+shadow_color = Color(0.31366467, 0.33561373, 0, 0.6)
+shadow_size = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rb1b7"]
+bg_color = Color(1, 0.6323777, 0.4191344, 0.8627451)
+corner_radius_top_left = 150
+corner_radius_bottom_right = 150
+shadow_color = Color(0.31366467, 0.33561373, 0, 0.6)
+shadow_size = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wxloj"]
+bg_color = Color(0.45501697, 0.50951797, 0, 0.8627451)
+corner_radius_top_left = 150
+corner_radius_bottom_right = 150
+shadow_color = Color(0.31366467, 0.33561373, 0, 0.6)
+shadow_size = 15
 
 [node name="guide" type="Control" unique_id=560351647]
 layout_mode = 3
@@ -12,6 +35,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_wxloj")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=39538007]
 position = Vector2(613.75, 361.9375)
@@ -34,3 +58,18 @@ text = "GUIDE:
 1) Kill all the enemy to proceed to next level 
 
 2) Collect coins"
+
+[node name="Button" type="Button" parent="." unique_id=1171445520]
+layout_mode = 0
+offset_left = 57.0
+offset_top = 661.0
+offset_right = 193.0
+offset_bottom = 722.0
+theme_override_fonts/font = ExtResource("3_rb1b7")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_0el4p")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_rb1b7")
+theme_override_styles/hover = SubResource("StyleBoxFlat_wxloj")
+text = "/back"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

@@ -20,4 +20,4 @@ func _on_shop_pressed() -> void:
 
 
 func _on_guide_pressed() -> void:
-	pass # Replace with function body.
+	get_tree().change_scene_to_file("res://scenes/guide_resume.tscn")

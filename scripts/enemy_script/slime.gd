@@ -63,7 +63,7 @@ func _die() -> void:
 	slime_sound.play()
 	$CollisionShape2D.set_deferred("disabled", true)
 	$enemy_eye/CollisionShape2D.set_deferred("disabled", true)
-	
+	remove_from_group("slime")
 	
 func _on_enemy_eye_body_entered(body: Node2D) -> void:
 	if body.name == "player":
