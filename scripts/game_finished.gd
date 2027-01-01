@@ -14,3 +14,8 @@ func _on_quit_pressed() -> void:
 
 func _on_guide_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/guide_finished.tscn")
+
+
+func _on_shop_pressed() -> void:
+	var shop = (load("res://scenes/shop.tscn").instantiate())
+	add_child(shop)

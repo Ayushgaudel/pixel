@@ -1,7 +1,7 @@
 extends Node2D
 
 
-var level: int = 1
+var level: int = 4
 var current_level_root: Node = null
 @onready var hud: CanvasLayer = $hud
 
@@ -46,4 +46,7 @@ func _on_exit_body_entered(body: Node2D) -> void:
 
 	if body.name == "player" and get_tree().get_nodes_in_group("slime").is_empty():
 		level += 1
-		call_deferred("_load_level", level)
+		if level > 4:
+			get_tree().call_deferred("change_scene_to_file", "res://scenes/game_finished.tscn")
+		else:
+			call_deferred("_load_level", level)
