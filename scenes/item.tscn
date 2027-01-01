@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://bouo6jw82gc3v"]
+
+[ext_resource type="FontFile" uid="uid://dkvvjmt1rg6xd" path="res://font_regan/Regan-8O3r2.otf" id="1_s8enn"]
+[ext_resource type="Texture2D" uid="uid://cfo2cxarlgwpn" path="res://audio_anddownloads/red_png.webp" id="2_6muww"]
+[ext_resource type="FontFile" uid="uid://c72puibgho3gf" path="res://Ninja Adventure - Asset Pack/Ui/Font/NormalFont.ttf" id="3_vljjh"]
+[ext_resource type="Texture2D" uid="uid://n6l3xex2w1vi" path="res://icon.svg" id="4_ro5b8"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wlb43"]
+bg_color = Color(0.56431973, 0.14858824, 0.24445784, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="LabelSettings" id="LabelSettings_khqa2"]
+font = ExtResource("1_s8enn")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wlb43"]
+atlas = ExtResource("2_6muww")
+region = Rect2(140, 153, 40, 40)
+
+[node name="Panel" type="Panel" unique_id=1331822045]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 31.0
+offset_top = 26.0
+offset_right = -950.0
+offset_bottom = -468.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wlb43")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=406237204]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_right = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer" unique_id=582339085]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/TextureRect" unique_id=201059987]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -3.0
+offset_right = -1.0
+offset_bottom = -3.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/TextureRect/VBoxContainer" unique_id=1290916486]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/TextureRect/VBoxContainer/HBoxContainer" unique_id=1167008036]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "item name:
+"
+label_settings = SubResource("LabelSettings_khqa2")
+autowrap_mode = 2
+
+[node name="TextureButton" type="TextureButton" parent="MarginContainer/TextureRect/VBoxContainer/HBoxContainer" unique_id=1372595868]
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_wlb43")
+
+[node name="Label" type="Label" parent="MarginContainer/TextureRect/VBoxContainer/HBoxContainer/TextureButton" unique_id=1436721948]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_fonts/font = ExtResource("3_vljjh")
+text = " info"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/TextureRect/VBoxContainer" unique_id=534803638]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 16.69
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/TextureRect/VBoxContainer/HBoxContainer2" unique_id=125645823]
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("4_ro5b8")
+expand_mode = 2
+stretch_mode = 3
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/TextureRect/VBoxContainer" unique_id=176461736]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 3.31

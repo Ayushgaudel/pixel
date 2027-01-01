@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://b4rx3sfn8b66a" path="res://assets/Cute_Fantasy_Free/Enemies/Slime_Green.png" id="1_371uh"]
 [ext_resource type="Script" uid="uid://bd57mn27xfg6t" path="res://scripts/enemy_script/slime.gd" id="1_pyd2g"]
-[ext_resource type="AudioStream" uid="uid://dudimupoxe2h7" path="res://audio/slime_hit.mp3" id="3_n6pvg"]
+[ext_resource type="AudioStream" uid="uid://dudimupoxe2h7" path="res://audio_anddownloads/slime_hit.mp3" id="3_n6pvg"]
 [ext_resource type="PackedScene" uid="uid://dp3vkl7jkfkb3" path="res://scenes/healthbar.tscn" id="4_pjw23"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_p2gj0"]

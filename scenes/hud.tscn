@@ -87,4 +87,3 @@ text = "shop"
 
 [connection signal="pressed" from="menu_button" to="." method="_on_menu_button_pressed"]
 [connection signal="pressed" from="shop_game_scene" to="." method="_on_shop_game_scene_pressed"]
-[connection signal="pressed" from="shop_game_scene" to="." method="_on_menu_button_pressed"]

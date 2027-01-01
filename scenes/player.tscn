@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://cx1xvavgos1ik" path="res://assets/Cute_Fantasy_Free/Player/Player.png" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://ok13860xib8i" path="res://scripts/player.gd" id="1_g2els"]
 [ext_resource type="Texture2D" uid="uid://t6tl0idr2aja" path="res://assets/pixel-hearts-meters-lite/hearts_small/4x/heart_small_red_100.png" id="2_dqkch"]
-[ext_resource type="AudioStream" uid="uid://sbuo5ayvsnam" path="res://audio/sword_swing.mp3" id="3_qhqgy"]
+[ext_resource type="AudioStream" uid="uid://sbuo5ayvsnam" path="res://audio_anddownloads/sword_swing.mp3" id="3_qhqgy"]
 [ext_resource type="PackedScene" uid="uid://dp3vkl7jkfkb3" path="res://scenes/healthbar.tscn" id="4_dqkch"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g2els"]
