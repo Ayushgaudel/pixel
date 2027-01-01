@@ -1,0 +1,161 @@
+[gd_scene format=3 uid="uid://bx3o5xnvaco30"]
+
+[ext_resource type="Script" uid="uid://dg57abixrh5jd" path="res://scripts/game_finished.gd" id="1_5t2yd"]
+[ext_resource type="Texture2D" uid="uid://7nkqrbjb3vv1" path="res://Ninja Adventure - Asset Pack/Backgrounds/background.png" id="1_6xxma"]
+[ext_resource type="FontFile" uid="uid://dkvvjmt1rg6xd" path="res://font_regan/Regan-8O3r2.otf" id="2_5t2yd"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wlb43"]
+bg_color = Color(0.6649448, 0.38011914, 0.06953058, 1)
+border_color = Color(0, 0.93333334, 0.7607843, 1)
+corner_radius_top_left = 90
+corner_radius_top_right = 15
+corner_radius_bottom_right = 90
+corner_radius_bottom_left = 15
+shadow_color = Color(0.42318767, 0.30636182, 1.4439226e-07, 1)
+shadow_size = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ekxnf"]
+bg_color = Color(1.1551381e-06, 0.4578386, 0.7288214, 1)
+border_color = Color(0, 0.93333334, 0.7607843, 1)
+corner_radius_top_left = 90
+corner_radius_top_right = 15
+corner_radius_bottom_right = 90
+corner_radius_bottom_left = 15
+shadow_color = Color(0.091953926, 0.3891878, 0.24162939, 1)
+shadow_size = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bqqt6"]
+bg_color = Color(0.34310716, 0.5873696, 0, 1)
+border_color = Color(0, 0.93333334, 0.7607843, 1)
+corner_radius_top_left = 90
+corner_radius_top_right = 15
+corner_radius_bottom_right = 90
+corner_radius_bottom_left = 15
+shadow_color = Color(0.091953926, 0.3891878, 0.24162939, 1)
+shadow_size = 10
+
+[sub_resource type="LabelSettings" id="LabelSettings_wlb43"]
+font = ExtResource("2_5t2yd")
+font_size = 40
+font_color = Color(0.60753846, 0.35326442, 0.16201341, 1)
+outline_size = 5
+outline_color = Color(1.5780537, 0.97867316, 0, 1)
+shadow_size = 5
+shadow_color = Color(0.3523628, 0.19713673, 4.813075e-08, 1)
+
+[node name="game_finished" type="Control" unique_id=298206492]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+script = ExtResource("1_5t2yd")
+
+[node name="Screenshot20261230At10_58_32Pm" type="Sprite2D" parent="." unique_id=419684631]
+position = Vector2(605.00006, 366.375)
+scale = Vector2(0.5433423, 0.72553295)
+texture = ExtResource("1_6xxma")
+
+[node name="play_again" type="Button" parent="." unique_id=1481202239]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -181.5
+offset_top = -144.5
+offset_right = 144.0
+offset_bottom = -73.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_5t2yd")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_wlb43")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ekxnf")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bqqt6")
+text = "play again"
+
+[node name="quit" type="Button" parent="." unique_id=641105737]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -179.5
+offset_top = 154.5
+offset_right = 146.0
+offset_bottom = 225.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_5t2yd")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_wlb43")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ekxnf")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bqqt6")
+text = "quit
+"
+
+[node name="shop" type="Button" parent="." unique_id=222791595]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 72.5
+offset_top = -14.5
+offset_right = 447.5
+offset_bottom = 87.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_5t2yd")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_wlb43")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ekxnf")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bqqt6")
+text = "shop
+(not available)
+"
+
+[node name="guide" type="Button" parent="." unique_id=1008031161]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -435.5
+offset_top = 26.5
+offset_right = -110.0
+offset_bottom = 97.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_5t2yd")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_wlb43")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ekxnf")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bqqt6")
+text = "guide
+
+"
+
+[node name="Label" type="Label" parent="." unique_id=468456768]
+layout_mode = 0
+offset_left = 261.0
+offset_top = 124.0
+offset_right = 907.0
+offset_bottom = 223.0
+text = "YOU finished the game!!"
+label_settings = SubResource("LabelSettings_wlb43")
+
+[connection signal="pressed" from="play_again" to="." method="_on_play_again_pressed"]
+[connection signal="pressed" from="play_again" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="shop" to="." method="_on_shop_pressed"]
+[connection signal="pressed" from="guide" to="." method="_on_guide_pressed"]

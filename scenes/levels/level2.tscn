@@ -32,4 +32,7 @@ position = Vector2(-278, -151)
 position = Vector2(1775, 125)
 
 [node name="slime1" parent="." index="5" unique_id=249899400 instance=ExtResource("3_71baw")]
-position = Vector2(1085, 885)
+position = Vector2(1300, 719)
+
+[node name="slime2" parent="." index="6" unique_id=813487167 instance=ExtResource("3_71baw")]
+position = Vector2(685, 986)

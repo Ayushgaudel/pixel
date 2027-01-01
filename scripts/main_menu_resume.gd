@@ -1,7 +1,5 @@
 extends Control
 
-func _on_start_pressed() -> void:
-	get_tree().change_scene_to_file("res://scenes/main.tscn")
 
 
 
@@ -20,4 +18,9 @@ func _on_shop_pressed() -> void:
 
 
 func _on_guide_pressed() -> void:
-	get_tree().change_scene_to_file("res://scenes/guide_resume.tscn")
+	add_child(load("res://scenes/guide_resume.tscn").instantiate())
+
+
+func _on_resume_pressed() -> void:
+	get_tree().paused = false
+	queue_free()

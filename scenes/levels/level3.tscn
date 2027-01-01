@@ -25,13 +25,16 @@ position = Vector2(-246, -306)
 position = Vector2(-751, -113)
 
 [node name="slime5" parent="enemy" parent_id_path=PackedInt32Array(968237999) index="4" unique_id=1569827246 instance=ExtResource("2_s1j21")]
-position = Vector2(43, -64)
+position = Vector2(-681, 407)
 
 [node name="player" parent="." index="3" unique_id=603673385]
 position = Vector2(65.000015, 102.00003)
 
 [node name="Camera2D" parent="player" index="0" unique_id=1213636256]
 limit_right = 1850
+
+[node name="Exit" parent="." index="4" unique_id=774194962]
+position = Vector2(1777, 141)
 
 [editable path="player"]
 [editable path="player/healthbar"]

@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://csd3ukmtkhyoy"]
+
+[ext_resource type="Script" uid="uid://b5uh0ewbx3lxt" path="res://scripts/guide_finished.gd" id="1_r4htu"]
+[ext_resource type="Texture2D" uid="uid://7nkqrbjb3vv1" path="res://Ninja Adventure - Asset Pack/Backgrounds/background.png" id="2_5tq5l"]
+[ext_resource type="FontFile" uid="uid://cclv14hghg6dc" path="res://font_regan/Regan-YqoVa.ttf" id="3_1vwfh"]
+[ext_resource type="FontFile" uid="uid://dkvvjmt1rg6xd" path="res://font_regan/Regan-8O3r2.otf" id="4_uhugt"]
+
+[sub_resource type="Theme" id="Theme_2qul3"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0el4p"]
+bg_color = Color(0.64512247, 0.41688386, 0, 0.8627451)
+corner_radius_top_left = 150
+corner_radius_bottom_right = 150
+shadow_color = Color(0.31366467, 0.33561373, 0, 0.6)
+shadow_size = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rb1b7"]
+bg_color = Color(1, 0.6323777, 0.4191344, 0.8627451)
+corner_radius_top_left = 150
+corner_radius_bottom_right = 150
+shadow_color = Color(0.31366467, 0.33561373, 0, 0.6)
+shadow_size = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wxloj"]
+bg_color = Color(0.45501697, 0.50951797, 0, 0.8627451)
+corner_radius_top_left = 150
+corner_radius_bottom_right = 150
+shadow_color = Color(0.31366467, 0.33561373, 0, 0.6)
+shadow_size = 15
+
+[node name="guide_finished" type="Control" unique_id=560351647]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_r4htu")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=39538007]
+position = Vector2(613.75, 361.9375)
+scale = Vector2(0.5748436, 0.7249274)
+texture = ExtResource("2_5tq5l")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1343697236]
+layout_mode = 0
+offset_left = 221.0
+offset_top = 138.0
+offset_right = 985.0
+offset_bottom = 557.0
+theme = SubResource("Theme_2qul3")
+theme_override_colors/default_color = Color(0.5445525, 0.2824521, 9.62615e-08, 1)
+theme_override_colors/font_outline_color = Color(18.258297, 11.14497, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("3_1vwfh")
+text = "GUIDE: 
+
+1) Kill all the enemy to proceed to next level 
+
+2) Collect coins"
+
+[node name="Button" type="Button" parent="." unique_id=1171445520]
+layout_mode = 0
+offset_left = 57.0
+offset_top = 661.0
+offset_right = 193.0
+offset_bottom = 722.0
+theme_override_fonts/font = ExtResource("4_uhugt")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_0el4p")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_rb1b7")
+theme_override_styles/hover = SubResource("StyleBoxFlat_wxloj")
+text = "/back"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

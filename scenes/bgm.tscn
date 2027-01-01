@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cpejuc0bf5i82"]
+
+[ext_resource type="AudioStream" uid="uid://cfkti1cppfu0s" path="res://Ninja Adventure - Asset Pack/Backgrounds/music_energetic.mp3" id="1_q5y64"]
+
+[node name="bgm" type="AudioStreamPlayer" unique_id=1254612382]
+stream = ExtResource("1_q5y64")
+autoplay = true
