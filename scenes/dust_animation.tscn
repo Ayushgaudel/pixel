@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://dfnm6vr4fb2r4"]
+
+[ext_resource type="Texture2D" uid="uid://dcnjd2haai6n1" path="res://dust_animatedsprite2d/FX052_02.png" id="2_3mppu"]
+[ext_resource type="Texture2D" uid="uid://dklm26mjpl760" path="res://dust_animatedsprite2d/FX052_03.png" id="3_di8gf"]
+[ext_resource type="Texture2D" uid="uid://bdb6qrwswrsh0" path="res://dust_animatedsprite2d/FX052_04.png" id="4_cctd4"]
+[ext_resource type="Script" uid="uid://bds8yuoidlfgp" path="res://scripts/dust_animation.gd" id="5_g1ww2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_72a04"]
+atlas = ExtResource("2_3mppu")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pcku4"]
+atlas = ExtResource("3_di8gf")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nb1jo"]
+atlas = ExtResource("4_cctd4")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wlb43"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_72a04")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pcku4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nb1jo")
+}],
+"loop": 0,
+"name": &"dust",
+"speed": 9.0
+}]
+
+[node name="dust_animation" type="AnimatedSprite2D" unique_id=286761244]
+scale = Vector2(3.4453125, 3.1777344)
+sprite_frames = SubResource("SpriteFrames_wlb43")
+animation = &"dust"
+frame = 2
+frame_progress = 1.0
+script = ExtResource("5_g1ww2")

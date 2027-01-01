@@ -11,6 +11,7 @@ var target_in_range: bool = false
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 
+const dust_animation = preload("res://scenes/dust_animation.tscn")
 const KNOCKBACK_FORCE: int = 100 
  
 const coin = preload("res://scenes/coin.tscn")
@@ -37,7 +38,9 @@ func _attack(delta: float) -> void:
 	animated_sprite_2d.play("jump")
 
 func take_damage(damage: int, attacker_position: Vector2) -> void:
-	
+	var dust = dust_animation.instantiate()
+	dust.global_position = global_position + Vector2(0, -18)
+	get_tree().current_scene.add_child(dust)
 	health -= damage
 	healthbar.update_health(health)
 	if health <= 0:

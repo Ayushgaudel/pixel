@@ -37,9 +37,9 @@ shadow_size = 10
 [sub_resource type="LabelSettings" id="LabelSettings_wlb43"]
 font = ExtResource("3_7n2jb")
 font_size = 40
-font_color = Color(0.60753846, 0.35326442, 0.16201341, 1)
+font_color = Color(0.70980394, 0.17254902, 0, 1)
 outline_size = 5
-outline_color = Color(1.5780537, 0.97867316, 0, 1)
+outline_color = Color(0, 0, 0, 1)
 shadow_size = 5
 shadow_color = Color(0.3523628, 0.19713673, 4.813075e-08, 1)
 

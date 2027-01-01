@@ -4,4 +4,6 @@
 
 [node name="bgm" type="AudioStreamPlayer" unique_id=1254612382]
 stream = ExtResource("1_q5y64")
+volume_db = -21.557
+pitch_scale = 0.97
 autoplay = true

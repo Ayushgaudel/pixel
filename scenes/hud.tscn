@@ -73,4 +73,18 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_5ysmq")
 theme_override_styles/hover = SubResource("StyleBoxFlat_uo2fv")
 text = "MENU"
 
+[node name="shop_game_scene" type="Button" parent="." unique_id=1852861345]
+offset_left = 1029.0
+offset_top = 8.0
+offset_right = 1113.0
+offset_bottom = 59.0
+offset_transform_enabled = true
+theme_override_fonts/font = ExtResource("3_5ysmq")
+theme_override_styles/normal = SubResource("StyleBoxFlat_6fi6k")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5ysmq")
+theme_override_styles/hover = SubResource("StyleBoxFlat_uo2fv")
+text = "shop"
+
 [connection signal="pressed" from="menu_button" to="." method="_on_menu_button_pressed"]
+[connection signal="pressed" from="shop_game_scene" to="." method="_on_shop_game_scene_pressed"]
+[connection signal="pressed" from="shop_game_scene" to="." method="_on_menu_button_pressed"]

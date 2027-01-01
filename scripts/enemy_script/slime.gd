@@ -6,6 +6,7 @@ var is_alive: bool = true
 var strenght: int = 10
 var target_in_range: bool = false
 const coin = preload("res://scenes/coin.tscn")
+const dust_animation = preload("res://scenes/dust_animation.tscn")
 
 
 
@@ -32,6 +33,9 @@ func _attack(delta: float) -> void:
 	animated_sprite_2d.play("jump")
 
 func take_damage(damage: int, attacker_position: Vector2) -> void:
+	var dust = dust_animation.instantiate()
+	dust.global_position = global_position + Vector2(0, -18)
+	get_tree().current_scene.add_child(dust)
 	
 	health -= damage
 	healthbar.update_health(health)

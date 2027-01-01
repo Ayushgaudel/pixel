@@ -8,4 +8,10 @@ func fade(to_alpha: float) -> void:
 
 
 func _on_menu_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://scenes/main_menu_resume.tscn")
+	var menu = load("res://scenes/main_menu_resume.tscn").instantiate()
+	add_child(menu)
+	get_tree().paused = true
+
+
+func _on_shop_game_scene_pressed() -> void:
+	pass
