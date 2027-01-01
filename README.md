@@ -9,10 +9,14 @@ However, you could still play this game for now (this demo is also interesting t
 
 
 
+
+### RULES:
+	#### you can only proceed to next level if you kill all the slimes
+
 ### Features:
 
 For now you have the following features:
-1) You can kill the slimes and get coins.
+1) You must kill the slimes and get coins.
 2) You can play upto level 4 from level 1
 3) There are 2 slimes, one has low hp and small size whereas other has 
 more health and big size.
@@ -50,5 +54,10 @@ Play the game for more!!!
 This game follows similar input like other games press w,a,s,d to play or you 
 could also use arrow keys but for attacking use spacebar
 
+### NEXT UPDATE:
+	You will get updated version of this game soon, i just want to buy the
+	ticket of taiyaki so i had to submit it now as a demo. But after the 
+	approval i will be adding next levels and more enemy with
+	super power to buy in the shop.
 
 #### Built with godot engine and GDSCRIPT (with lots of love and efforts).

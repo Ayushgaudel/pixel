@@ -132,7 +132,6 @@ func _on_hitbox_body_entered(body: Node2D) -> void:
 		
 
 
-
 func take_damage(amount: int) -> void:
 	regain_time = 0.0
 	if not alive:
@@ -176,7 +175,9 @@ func set_count(new_coin_count: int) -> void:
 
 
 
+
 func _on_coin_area_area_entered(area: Area2D) -> void:
 	if area.is_in_group("coin"):
+		$coin_sound.play()
 		set_count(coin_counter + 1)
 		area.queue_free() 

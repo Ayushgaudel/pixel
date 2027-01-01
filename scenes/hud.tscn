@@ -34,6 +34,14 @@ corner_radius_bottom_right = 120
 shadow_color = Color(0, 0.53333336, 0, 0.6)
 shadow_size = 6
 
+[sub_resource type="LabelSettings" id="LabelSettings_wlb43"]
+font = ExtResource("3_5ysmq")
+font_size = 40
+font_color = Color(0.9996335, 0.071715765, 0.04417535, 1)
+outline_size = 8
+shadow_size = 15
+shadow_color = Color(0.8086447, 0, 0.18380508, 1)
+
 [node name="hud" type="CanvasLayer" unique_id=924563440]
 script = ExtResource("1_ahhtf")
 
@@ -84,6 +92,15 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_6fi6k")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_5ysmq")
 theme_override_styles/hover = SubResource("StyleBoxFlat_uo2fv")
 text = "shop"
+
+[node name="slime_left" type="Label" parent="." unique_id=1934324197]
+offset_left = 433.0
+offset_top = 10.0
+offset_right = 723.0
+offset_bottom = 65.0
+size_flags_horizontal = 4
+text = "SLIME LEFT"
+label_settings = SubResource("LabelSettings_wlb43")
 
 [connection signal="pressed" from="menu_button" to="." method="_on_menu_button_pressed"]
 [connection signal="pressed" from="shop_game_scene" to="." method="_on_shop_game_scene_pressed"]

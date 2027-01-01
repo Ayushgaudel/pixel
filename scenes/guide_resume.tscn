@@ -51,13 +51,24 @@ offset_bottom = 557.0
 theme = SubResource("Theme_2qul3")
 theme_override_colors/default_color = Color(0.5445525, 0.2824521, 9.62615e-08, 1)
 theme_override_colors/font_outline_color = Color(18.258297, 11.14497, 0, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(1, 1, 1, 1)
 theme_override_fonts/normal_font = ExtResource("2_avx6u")
+theme_override_font_sizes/normal_font_size = 25
 text = "GUIDE: 
 
-1) Kill all the enemy to proceed to next level 
+1)You must kill the slimes and get coins.
 
-2) Collect coins"
+2)You can play upto level 4 from level 1 only
+
+3)There are 2 slimes, one has low hp and small size whereas other has more health and big size.
+
+4)You have background music looping while you play, i don't want you to get bored while playing
+
+5)You have attack animation
+
+6)You have damage effect seen in slime
+
+7)You have to kill all the enemy in order to go to next level"
 
 [node name="Button" type="Button" parent="." unique_id=1171445520]
 layout_mode = 0

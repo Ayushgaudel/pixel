@@ -50,3 +50,19 @@ func _on_exit_body_entered(body: Node2D) -> void:
 			get_tree().call_deferred("change_scene_to_file", "res://scenes/game_finished.tscn")
 		else:
 			call_deferred("_load_level", level)
+
+
+func _process(delta: float) -> void:
+	$hud/slime_left.text = "SLIMES LEFT: " + str(get_tree().get_nodes_in_group("slime").size())
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	##
