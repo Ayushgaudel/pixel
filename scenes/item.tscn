@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://cfo2cxarlgwpn" path="res://audio_anddownloads/red_png.webp" id="2_6muww"]
 [ext_resource type="FontFile" uid="uid://c72puibgho3gf" path="res://Ninja Adventure - Asset Pack/Ui/Font/NormalFont.ttf" id="3_vljjh"]
 [ext_resource type="Texture2D" uid="uid://n6l3xex2w1vi" path="res://icon.svg" id="4_ro5b8"]
+[ext_resource type="FontFile" uid="uid://cclv14hghg6dc" path="res://font_regan/Regan-YqoVa.ttf" id="5_d265e"]
+[ext_resource type="Texture2D" uid="uid://cg1rs8nt645gw" path="res://Ninja Adventure - Asset Pack/Items/Treasure/GoldCoin.png" id="6_5vp5n"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wlb43"]
 bg_color = Color(0.56431973, 0.14858824, 0.24445784, 1)
@@ -19,7 +21,11 @@ font = ExtResource("1_s8enn")
 atlas = ExtResource("2_6muww")
 region = Rect2(140, 153, 40, 40)
 
+[sub_resource type="LabelSettings" id="LabelSettings_wlb43"]
+font = ExtResource("5_d265e")
+
 [node name="Panel" type="Panel" unique_id=1331822045]
+custom_minimum_size = Vector2(220, 260)
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -81,6 +87,8 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_fonts/font = ExtResource("3_vljjh")
 text = " info"
 
@@ -98,6 +106,27 @@ expand_mode = 2
 stretch_mode = 3
 
 [node name="PanelContainer" type="PanelContainer" parent="MarginContainer/TextureRect/VBoxContainer" unique_id=176461736]
+custom_minimum_size = Vector2(50, 0)
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 3.31
+
+[node name="TextureButton" type="TextureButton" parent="MarginContainer/TextureRect/VBoxContainer/PanelContainer" unique_id=208550761]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/TextureRect/VBoxContainer/PanelContainer/TextureButton" unique_id=420694875]
+layout_mode = 0
+offset_right = 189.0
+offset_bottom = 22.0
+alignment = 1
+
+[node name="Label" type="Label" parent="MarginContainer/TextureRect/VBoxContainer/PanelContainer/TextureButton/HBoxContainer" unique_id=674813308]
+layout_mode = 2
+text = "100"
+label_settings = SubResource("LabelSettings_wlb43")
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/TextureRect/VBoxContainer/PanelContainer/TextureButton/HBoxContainer" unique_id=329187218]
+layout_mode = 2
+texture = ExtResource("6_5vp5n")
+expand_mode = 2
+stretch_mode = 4

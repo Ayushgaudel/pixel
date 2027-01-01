@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://dut4ujbpr2fj1"]
 
+[ext_resource type="PackedScene" uid="uid://bouo6jw82gc3v" path="res://scenes/item.tscn" id="1_lx5au"]
+
 [node name="shop" type="Control" unique_id=1034221735]
 process_mode = 3
 layout_mode = 3
@@ -8,3 +10,72 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="." unique_id=373040120]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=900801091]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/VBoxContainer" unique_id=1671504461]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer/HBoxContainer" unique_id=1186840602]
+layout_mode = 2
+text = "shop "
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Panel/VBoxContainer" unique_id=461836470]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Panel/VBoxContainer/HBoxContainer2" unique_id=1732740316]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/VBoxContainer/HBoxContainer2/ScrollContainer" unique_id=2003675392]
+layout_mode = 2
+
+[node name="Panel" parent="Panel/VBoxContainer/HBoxContainer2/ScrollContainer/HBoxContainer" unique_id=1331822045 instance=ExtResource("1_lx5au")]
+layout_mode = 2
+
+[node name="Panel2" parent="Panel/VBoxContainer/HBoxContainer2/ScrollContainer/HBoxContainer" unique_id=1464314825 instance=ExtResource("1_lx5au")]
+layout_mode = 2
+
+[node name="Panel3" parent="Panel/VBoxContainer/HBoxContainer2/ScrollContainer/HBoxContainer" unique_id=373440409 instance=ExtResource("1_lx5au")]
+layout_mode = 2
+
+[node name="Panel4" parent="Panel/VBoxContainer/HBoxContainer2/ScrollContainer/HBoxContainer" unique_id=1856312138 instance=ExtResource("1_lx5au")]
+layout_mode = 2
+
+[node name="Panel5" parent="Panel/VBoxContainer/HBoxContainer2/ScrollContainer/HBoxContainer" unique_id=816938318 instance=ExtResource("1_lx5au")]
+layout_mode = 2
+
+[node name="Panel6" parent="Panel/VBoxContainer/HBoxContainer2/ScrollContainer/HBoxContainer" unique_id=1740147681 instance=ExtResource("1_lx5au")]
+layout_mode = 2
+
+[node name="Panel7" parent="Panel/VBoxContainer/HBoxContainer2/ScrollContainer/HBoxContainer" unique_id=1407225386 instance=ExtResource("1_lx5au")]
+layout_mode = 2
+
+[node name="Panel8" parent="Panel/VBoxContainer/HBoxContainer2/ScrollContainer/HBoxContainer" unique_id=543151157 instance=ExtResource("1_lx5au")]
+layout_mode = 2
+
+[node name="Panel9" parent="Panel/VBoxContainer/HBoxContainer2/ScrollContainer/HBoxContainer" unique_id=611468848 instance=ExtResource("1_lx5au")]
+layout_mode = 2
+
+[node name="Panel10" parent="Panel/VBoxContainer/HBoxContainer2/ScrollContainer/HBoxContainer" unique_id=2087787363 instance=ExtResource("1_lx5au")]
+layout_mode = 2
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="Panel/VBoxContainer" unique_id=2073428281]
+layout_mode = 2
+size_flags_vertical = 3
