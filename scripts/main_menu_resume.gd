@@ -12,7 +12,7 @@ func _on_quit_pressed() -> void:
 
 
 func _on_shop_pressed() -> void:
-	pass # Replace with function body.
+	add_child(load("res://scenes/shop.tscn").instantiate())
 
 
 

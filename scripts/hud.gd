@@ -14,4 +14,5 @@ func _on_menu_button_pressed() -> void:
 
 
 func _on_shop_game_scene_pressed() -> void:
-	pass
+	var shop = load("res://scenes/shop.tscn").instantiate()
+	add_child(shop)

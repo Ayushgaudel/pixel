@@ -120,7 +120,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_wlb43")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_ekxnf")
 theme_override_styles/hover = SubResource("StyleBoxFlat_bqqt6")
 text = "shop
-(not available)
+(demo only)
 "
 
 [node name="guide" type="Button" parent="." unique_id=1008031161]

@@ -1,6 +1,39 @@
 [gd_scene format=3 uid="uid://dut4ujbpr2fj1"]
 
+[ext_resource type="Script" uid="uid://cisel8jxssp33" path="res://scripts/shop.gd" id="1_032fp"]
 [ext_resource type="PackedScene" uid="uid://bouo6jw82gc3v" path="res://scenes/item.tscn" id="1_lx5au"]
+[ext_resource type="FontFile" uid="uid://dkvvjmt1rg6xd" path="res://font_regan/Regan-8O3r2.otf" id="1_xfvoa"]
+[ext_resource type="Texture2D" uid="uid://54marm1vr0np" path="res://audio_anddownloads/powerfull_icon.jpeg" id="3_1l46r"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_lx5au"]
+font = ExtResource("1_xfvoa")
+font_size = 30
+font_color = Color(2.743384, 0, 0.33233112, 1)
+outline_size = 5
+outline_color = Color(0.99999994, 0.7384085, 0.23631403, 1)
+shadow_size = 10
+shadow_color = Color(1.0528375, 0, 0.42784494, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6fi6k"]
+bg_color = Color(0.67704296, 0, 0.19113925, 1)
+corner_radius_top_left = 120
+corner_radius_bottom_right = 120
+shadow_color = Color(0.70165294, 0.29851294, 5.7756904e-07, 0.6)
+shadow_size = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5ysmq"]
+bg_color = Color(0.9857723, 0.37275887, 0, 1)
+corner_radius_top_left = 120
+corner_radius_bottom_right = 120
+shadow_color = Color(0, 0.53333336, 0, 0.6)
+shadow_size = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uo2fv"]
+bg_color = Color(0.8674635, 0.491049, 7.70092e-07, 1)
+corner_radius_top_left = 120
+corner_radius_bottom_right = 120
+shadow_color = Color(0, 0.53333336, 0, 0.6)
+shadow_size = 6
 
 [node name="shop" type="Control" unique_id=1034221735]
 process_mode = 3
@@ -10,6 +43,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_032fp")
 
 [node name="Panel" type="Panel" parent="." unique_id=373040120]
 layout_mode = 1
@@ -30,14 +64,18 @@ grow_vertical = 2
 [node name="HBoxContainer" type="HBoxContainer" parent="Panel/VBoxContainer" unique_id=1671504461]
 layout_mode = 2
 size_flags_vertical = 3
+alignment = 1
 
 [node name="Label" type="Label" parent="Panel/VBoxContainer/HBoxContainer" unique_id=1186840602]
 layout_mode = 2
+size_flags_horizontal = 4
 text = "shop "
+label_settings = SubResource("LabelSettings_lx5au")
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="Panel/VBoxContainer" unique_id=461836470]
 layout_mode = 2
 size_flags_vertical = 3
+size_flags_stretch_ratio = 6.7
 
 [node name="ScrollContainer" type="ScrollContainer" parent="Panel/VBoxContainer/HBoxContainer2" unique_id=1732740316]
 layout_mode = 2
@@ -48,6 +86,9 @@ layout_mode = 2
 
 [node name="Panel" parent="Panel/VBoxContainer/HBoxContainer2/ScrollContainer/HBoxContainer" unique_id=1331822045 instance=ExtResource("1_lx5au")]
 layout_mode = 2
+itemimage = ExtResource("3_1l46r")
+itemname = "Power increase"
+itemprice = "150"
 
 [node name="Panel2" parent="Panel/VBoxContainer/HBoxContainer2/ScrollContainer/HBoxContainer" unique_id=1464314825 instance=ExtResource("1_lx5au")]
 layout_mode = 2
@@ -79,3 +120,19 @@ layout_mode = 2
 [node name="HBoxContainer3" type="HBoxContainer" parent="Panel/VBoxContainer" unique_id=2073428281]
 layout_mode = 2
 size_flags_vertical = 3
+size_flags_stretch_ratio = 7.92
+
+[node name="shop_game_level" type="Button" parent="." unique_id=730972179]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 640.0
+offset_right = 88.0
+offset_bottom = 691.0
+offset_transform_enabled = true
+theme_override_fonts/font = ExtResource("1_xfvoa")
+theme_override_styles/normal = SubResource("StyleBoxFlat_6fi6k")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5ysmq")
+theme_override_styles/hover = SubResource("StyleBoxFlat_uo2fv")
+text = "close"
+
+[connection signal="pressed" from="shop_game_level" to="." method="_on_shop_game_level_pressed"]
